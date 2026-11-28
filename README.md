@@ -110,6 +110,72 @@ python3 petlinx_agent.py tools     # list Cotlet.dev tools
 python3 petlinx_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in PetLinx
+
+These are real jobs PetLinx users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in PetLinx account.
+
+### Cancellations and deposits
+
+#### Can ChatGPT or Claude list all my cancelled bookings in PetLinx and total the lost revenue?
+
+Yes. With Cotlet, your agent opens the reports in your signed-in PetLinx cloud account and lists the last 30 days of cancelled bookings with client, pet, dates, deposit and cancellation reason. It adds up the lost revenue. It only reads, so nothing changes in PetLinx.
+
+Ask your agent: "List all cancelled PetLinx bookings in the last 30 days with client, pet, dates, deposit and cancellation reason, and total the lost revenue."
+
+As an API endpoint: Yes. Do the report once with your agent in Cotlet and save it as an endpoint, then call it every Monday from n8n, Make or Zapier to post last week's cancellations to Slack.
+
+#### Can ChatGPT or Claude find upcoming boardings in PetLinx with no deposit or only a part payment?
+
+Yes. PetLinx lets you add a deposit to a booking. With Cotlet, your agent reads the boardings starting in the next 30 days in your signed-in account and lists those with no deposit or a part payment, with the client's phone. It takes no payment and changes nothing.
+
+Ask your agent: "List PetLinx boardings starting in the next 30 days with no deposit or a part payment, with the client phone. Take no payment."
+
+As an API endpoint: Yes. Save the deposit check as an endpoint in Cotlet and call it every week from n8n, Make or Zapier to get the boardings that need a call.
+
+#### Can ChatGPT or Claude show the prepaid credit left for tomorrow's PetLinx arrivals and flag low balances?
+
+Partly. PetLinx shows a client's prepaid credit status when they arrive. With Cotlet, your agent checks tomorrow's daycare and boarding arrivals ahead of time, shows each client's credit balance and flags those running low, so you can ask them to top up. It only reads.
+
+Ask your agent: "For tomorrow's PetLinx daycare and boarding arrivals, show each client's prepaid credit balance and flag the ones running low so I can ask them to top up."
+
+As an API endpoint: Yes. Save the arrivals check as an endpoint in Cotlet and call it every afternoon from n8n, Make or Zapier to get the low-credit list.
+
+### Clients and rebooking
+
+#### How do I get a list of clients not seen in 8 weeks out of PetLinx for my email tool?
+
+Yes. PetLinx has a way to extract and filter data for mailouts, done by hand in the app. With Cotlet, your agent collects clients with email, pets and last visit from your signed-in cloud account, keeps those not seen in 8 weeks and fills a sheet you keep. Nothing changes in PetLinx.
+
+Ask your agent: "Export PetLinx clients with email, pets and last visit, filtered to those not seen in 8 weeks, into a sheet for my email tool."
+
+As an API endpoint: Yes. Save the client list as an endpoint in Cotlet and call it each month from n8n, Make or a script to send the clients to your email tool.
+
+#### Can ChatGPT or Claude find PetLinx grooming clients whose recurring visit lapsed and draft a rebooking text?
+
+Yes. PetLinx can create recurring grooming appointments on its own. With Cotlet, your agent finds clients in your signed-in account whose recurring visit ended or was not rebooked, with pet, last visit and usual style, and drafts a rebooking text for each. Nothing is sent until you say yes.
+
+Ask your agent: "Find PetLinx clients whose recurring grooming ended or was not rebooked, with pet, last visit and usual style. Draft a rebooking text for each and send nothing."
+
+As an API endpoint: Yes. Save the lapsed-client list as an endpoint in Cotlet and call it every week from n8n, Make or Zapier to get who to message.
+
+#### Can ChatGPT or Claude find the PetLinx pets whose vaccinations expire this month and remind the owners?
+
+Yes. With Cotlet, your agent reads the Vaccinations expiry dates on each pet record in your signed-in PetLinx account and lists pets expired or ending this month, with the owner's contact and upcoming bookings. It drafts a reminder for each. Nothing is sent until you say yes.
+
+Ask your agent: "List PetLinx pets with a vaccination expiring this month or already expired, with the owner's contact and upcoming bookings. Draft a reminder for each and send nothing."
+
+As an API endpoint: Yes. Save the vaccination check as an endpoint in Cotlet and call it weekly from n8n, Make or Zapier to get the pets to chase.
+
+### Bookkeeping
+
+#### How do I send my bookkeeper last week's PetLinx revenue and occupancy when QuickBooks sync is not available?
+
+Yes. PetLinx lists QuickBooks sync as coming soon. With Cotlet, your agent reads last week's invoices, payments and boarding occupancy in your signed-in cloud account and puts them in one table for your bookkeeper. It only reads, so nothing changes in PetLinx.
+
+Ask your agent: "Put last week's PetLinx invoices, payments and boarding occupancy into one table for my bookkeeper."
+
+As an API endpoint: Yes. Save the weekly table as an endpoint in Cotlet that returns JSON, and call it every Monday from n8n, Make or Zapier to fill a Google Sheet for your bookkeeper.
+
 ## Questions from PetLinx users
 
 **Does PetLinx have an API?**
